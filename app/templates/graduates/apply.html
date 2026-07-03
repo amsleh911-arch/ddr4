@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_macros.html" import render_field %}
+{% block title %}التقديم على {{ job.title }}{% endblock %}
+
+{% block content %}
+<div class="container page">
+  <div class="auth-wrap card">
+    <h2>التقديم على وظيفة</h2>
+    <p><strong>{{ job.title }}</strong> — {{ job.company.name }}</p>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {{ render_field(form.cover_letter, hint="عرّف بنفسك ولماذا أنت مناسب لهذه الوظيفة") }}
+      {{ form.submit(class="btn btn-block") }}
+    </form>
+    <a class="btn btn-outline btn-block mt-2" href="{{ url_for('main.job_detail', job_id=job.id) }}">إلغاء</a>
+  </div>
+</div>
+{% endblock %}

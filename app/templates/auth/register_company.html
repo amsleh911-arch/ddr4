@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_macros.html" import render_field %}
+{% block title %}تسجيل شركة — منصة نجران للتوظيف{% endblock %}
+
+{% block content %}
+<div class="container page">
+  <div class="auth-wrap card">
+    <h2 class="text-center">إنشاء حساب شركة</h2>
+    <p class="muted text-center">سيتم توثيق الحساب من قبل إدارة المنصة.</p>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {{ render_field(form.name) }}
+      {{ render_field(form.email) }}
+      {{ render_field(form.industry) }}
+      {{ render_field(form.location) }}
+      {{ render_field(form.password, hint="8 أحرف على الأقل") }}
+      {{ render_field(form.confirm) }}
+      {{ form.submit(class="btn btn-block btn-accent") }}
+    </form>
+    <p class="text-center mt-2 muted">لديك حساب؟ <a href="{{ url_for('auth.login') }}">تسجيل الدخول</a></p>
+  </div>
+</div>
+{% endblock %}

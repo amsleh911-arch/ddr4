@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}500 — خطأ في الخادم{% endblock %}
+{% block content %}
+<div class="container page text-center">
+  <div class="card">
+    <h1>500</h1>
+    <p class="muted">حدث خطأ غير متوقع. حاول مرة أخرى لاحقاً.</p>
+    <a class="btn" href="{{ url_for('main.index') }}">العودة للرئيسية</a>
+  </div>
+</div>
+{% endblock %}

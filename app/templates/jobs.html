@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_macros.html" import job_card %}
+{% block title %}الوظائف — منصة نجران للتوظيف{% endblock %}
+
+{% block content %}
+<div class="container page">
+  <div class="page-header">
+    <h1>الوظائف المتاحة</h1>
+  </div>
+
+  <form class="card" method="get" action="{{ url_for('main.jobs') }}">
+    <div class="filter-bar">
+      <div class="form-group">
+        <label>بحث</label>
+        <input type="text" name="q" value="{{ q }}" placeholder="المسمى، الوصف، المهارة..." />
+      </div>
+      <div class="form-group">
+        <label>التخصص</label>
+        <input type="text" name="major" value="{{ major }}" placeholder="علوم الحاسب..." />
+      </div>
+      <div class="form-group">
+        <label>الموقع</label>
+        <input type="text" name="location" value="{{ location }}" placeholder="نجران..." />
+      </div>
+      <button class="btn" type="submit">تصفية</button>
+      <a class="btn btn-outline" href="{{ url_for('main.jobs') }}">إعادة تعيين</a>
+    </div>
+  </form>
+
+  {% if jobs %}
+    <p class="muted">عدد النتائج: {{ jobs|length }}</p>
+    <div class="job-grid">
+      {% for job in jobs %}{{ job_card(job, current_user) }}{% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">لا توجد وظائف مطابقة لبحثك.</div>
+  {% endif %}
+</div>
+{% endblock %}

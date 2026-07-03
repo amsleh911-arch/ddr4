@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_macros.html" import render_field, render_checkbox %}
+{% block title %}{{ 'تعديل وظيفة' if mode == 'edit' else 'نشر وظيفة' }}{% endblock %}
+
+{% block content %}
+<div class="container page">
+  <div class="page-header"><h1>{{ 'تعديل وظيفة' if mode == 'edit' else 'نشر وظيفة جديدة' }}</h1></div>
+  <div class="card">
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="grid-2">
+        {{ render_field(form.title) }}
+        {{ render_field(form.major) }}
+        {{ render_field(form.location) }}
+        {{ render_field(form.job_type) }}
+        {{ render_field(form.salary) }}
+        {{ render_field(form.skills, hint="مفصولة بفواصل — تُستخدم في الفرز الذكي") }}
+      </div>
+      {{ render_field(form.requirements) }}
+      {{ render_field(form.description) }}
+      {{ render_checkbox(form.is_active) }}
+      {{ form.submit(class="btn") }}
+      <a class="btn btn-outline" href="{{ url_for('companies.dashboard') }}">إلغاء</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge %}
+{% block title %}لوحة الخريج — منصة نجران للتوظيف{% endblock %}
+
+{% block content %}
+<div class="container page">
+  <div class="page-header">
+    <h1>أهلاً، {{ profile.full_name }}</h1>
+    <a class="btn btn-outline" href="{{ url_for('graduates.profile') }}">تعديل الملف الشخصي</a>
+  </div>
+
+  {% if not profile.major or not profile.skills %}
+    <div class="flash warning">أكمل ملفك الشخصي (التخصص والمهارات) للحصول على توصيات وظائف أدق.</div>
+  {% endif %}
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>ملفي</h3>
+      <p><strong>التخصص:</strong> {{ profile.major or '—' }}</p>
+      <p><strong>المعدل:</strong> {{ profile.gpa if profile.gpa is not none else '—' }}</p>
+      <p><strong>المهارات:</strong>
+        {% if profile.skills_list %}
+          {% for s in profile.skills_list %}<span class="tag">{{ s }}</span>{% endfor %}
+        {% else %}—{% endif %}
+      </p>
+      <p><strong>السيرة الذاتية:</strong>
+        {% if profile.resume_filename %}
+          <a href="{{ url_for('static', filename='uploads/' ~ profile.resume_filename) }}" target="_blank">تحميل</a>
+        {% else %}لم تُرفع بعد{% endif %}
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>وظائف موصى بها لك</h3>
+      {% if recommended %}
+        {% for job in recommended %}
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0;border-bottom:1px solid var(--border)">
+            <div>
+              <a href="{{ url_for('main.job_detail', job_id=job.id) }}">{{ job.title }}</a>
+              <div class="muted" style="font-size:0.85rem">{{ job.company.name }}</div>
+            </div>
+            <span class="match-badge">تطابق {{ match_score(job, profile) }}%</span>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="muted">لا توجد توصيات بعد. أكمل ملفك الشخصي.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>طلباتي ({{ applications|length }})</h3>
+    {% if applications %}
+      <table class="table">
+        <thead>
+          <tr><th>الوظيفة</th><th>الشركة</th><th>الحالة</th><th>تاريخ التقديم</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for app in applications %}
+            <tr>
+              <td><a href="{{ url_for('main.job_detail', job_id=app.job_id) }}">{{ app.job.title }}</a></td>
+              <td>{{ app.job.company.name }}</td>
+              <td>{{ status_badge(app.status) }}</td>
+              <td>{{ app.created_at.strftime('%Y-%m-%d') }}</td>
+              <td>
+                <form method="post" action="{{ url_for('graduates.withdraw', app_id=app.id) }}"
+                      data-confirm="هل تريد سحب هذا الطلب؟" style="display:inline">
+                  <button class="btn btn-danger btn-sm" type="submit">سحب</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">لم تتقدم لأي وظيفة بعد. <a href="{{ url_for('main.jobs') }}">تصفّح الوظائف</a></p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

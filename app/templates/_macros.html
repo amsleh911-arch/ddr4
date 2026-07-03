@@ -1,0 +1,42 @@
+{% macro render_field(field, hint=None) %}
+  <div class="form-group">
+    {{ field.label }}
+    {{ field(class="form-control") }}
+    {% if hint %}<div class="form-hint">{{ hint }}</div>{% endif %}
+    {% for error in field.errors %}
+      <div class="form-error">{{ error }}</div>
+    {% endfor %}
+  </div>
+{% endmacro %}
+
+{% macro render_checkbox(field) %}
+  <div class="form-group">
+    <label>{{ field() }} {{ field.label.text }}</label>
+    {% for error in field.errors %}
+      <div class="form-error">{{ error }}</div>
+    {% endfor %}
+  </div>
+{% endmacro %}
+
+{% macro status_badge(status) %}
+  <span class="badge {{ status }}">{{ ApplicationStatus.LABELS.get(status, status) }}</span>
+{% endmacro %}
+
+{% macro job_card(job, current_user) %}
+  <div class="job-card">
+    <h3><a href="{{ url_for('main.job_detail', job_id=job.id) }}">{{ job.title }}</a></h3>
+    <div class="company-name">{{ job.company.name }}{% if job.company.verified %} ✔️{% endif %}</div>
+    <div class="meta">
+      {% if job.major %}<span class="tag">{{ job.major }}</span>{% endif %}
+      {% if job.location %}<span class="tag">📍 {{ job.location }}</span>{% endif %}
+      <span class="tag">{{ job.job_type }}</span>
+    </div>
+    {% if job.skills_list %}
+      <div class="meta">
+        {% for s in job.skills_list %}<span class="tag">{{ s }}</span>{% endfor %}
+      </div>
+    {% endif %}
+    <div class="spacer"></div>
+    <a class="btn btn-outline btn-sm mt-1" href="{{ url_for('main.job_detail', job_id=job.id) }}">التفاصيل</a>
+  </div>
+{% endmacro %}

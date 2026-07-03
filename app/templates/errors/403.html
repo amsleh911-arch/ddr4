@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}403 — غير مصرح{% endblock %}
+{% block content %}
+<div class="container page text-center">
+  <div class="card">
+    <h1>403</h1>
+    <p class="muted">ليس لديك صلاحية للوصول إلى هذه الصفحة.</p>
+    <a class="btn" href="{{ url_for('main.index') }}">العودة للرئيسية</a>
+  </div>
+</div>
+{% endblock %}

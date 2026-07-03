@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}إنشاء حساب — منصة نجران للتوظيف{% endblock %}
+
+{% block content %}
+<div class="container page">
+  <div class="page-header text-center" style="justify-content:center">
+    <h1>اختر نوع الحساب</h1>
+  </div>
+  <div class="grid-2">
+    <div class="card text-center">
+      <h2>🎓 خريج</h2>
+      <p class="muted">سجّل ببريدك الجامعي وابحث عن الوظائف المناسبة لتخصصك.</p>
+      <a class="btn btn-block" href="{{ url_for('auth.register_graduate') }}">تسجيل كخريج</a>
+    </div>
+    <div class="card text-center">
+      <h2>🏢 شركة</h2>
+      <p class="muted">أنشئ حساب شركتك وانشر وظائفك للوصول لأفضل الكفاءات.</p>
+      <a class="btn btn-block btn-accent" href="{{ url_for('auth.register_company') }}">تسجيل كشركة</a>
+    </div>
+  </div>
+  <p class="text-center mt-2 muted">لديك حساب؟ <a href="{{ url_for('auth.login') }}">سجّل الدخول</a></p>
+</div>
+{% endblock %}

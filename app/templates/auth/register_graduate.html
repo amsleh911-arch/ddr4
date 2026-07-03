@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import render_field %}
+{% block title %}تسجيل خريج — منصة نجران للتوظيف{% endblock %}
+
+{% block content %}
+<div class="container page">
+  <div class="auth-wrap card">
+    <h2 class="text-center">إنشاء حساب خريج</h2>
+    <p class="muted text-center">استخدم بريدك الجامعي الرسمي لضمان موثوقية المنصة.</p>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {{ render_field(form.full_name) }}
+      {{ render_field(form.email, hint="مثال: name@" ~ config.UNIVERSITY_EMAIL_DOMAIN) }}
+      {{ render_field(form.password, hint="8 أحرف على الأقل") }}
+      {{ render_field(form.confirm) }}
+      {{ form.submit(class="btn btn-block") }}
+    </form>
+    <p class="text-center mt-2 muted">لديك حساب؟ <a href="{{ url_for('auth.login') }}">تسجيل الدخول</a></p>
+  </div>
+</div>
+{% endblock %}
