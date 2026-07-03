@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}إدارة الوظائف — منصة نجران للتوظيف{% endblock %}
+
+{% block content %}
+<div class="container page">
+  <div class="page-header"><h1>إدارة الوظائف</h1></div>
+  <div class="card">
+    {% if jobs %}
+      <table class="table">
+        <thead><tr><th>المسمى</th><th>الشركة</th><th>التخصص</th><th>المتقدمون</th><th>الحالة</th><th></th></tr></thead>
+        <tbody>
+          {% for job in jobs %}
+            <tr>
+              <td><a href="{{ url_for('main.job_detail', job_id=job.id) }}">{{ job.title }}</a></td>
+              <td>{{ job.company.name }}</td>
+              <td>{{ job.major or '—' }}</td>
+              <td>{{ job.applications|length }}</td>
+              <td>{% if job.is_active %}<span class="badge accepted">مفعّلة</span>{% else %}<span class="badge gray">مغلقة</span>{% endif %}</td>
+              <td>
+                <form method="post" action="{{ url_for('admin.toggle_job', job_id=job.id) }}" style="display:inline">
+                  <button class="btn btn-sm btn-outline" type="submit">{{ 'إغلاق' if job.is_active else 'تفعيل' }}</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}<p class="muted">لا توجد وظائف.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

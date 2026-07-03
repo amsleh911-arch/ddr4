@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}إدارة المستخدمين — منصة نجران للتوظيف{% endblock %}
+
+{% block content %}
+<div class="container page">
+  <div class="page-header"><h1>إدارة المستخدمين</h1></div>
+
+  <div class="card">
+    <h3>الخريجون ({{ graduates|length }})</h3>
+    {% if graduates %}
+      <table class="table">
+        <thead><tr><th>الاسم</th><th>البريد</th><th>التخصص</th><th>مفعّل البريد</th><th>الحالة</th><th></th></tr></thead>
+        <tbody>
+          {% for u in graduates %}
+            <tr>
+              <td>{{ u.graduate_profile.full_name if u.graduate_profile else '—' }}</td>
+              <td>{{ u.email }}</td>
+              <td>{{ u.graduate_profile.major if u.graduate_profile else '—' }}</td>
+              <td>{{ '✔️' if u.email_verified else '—' }}</td>
+              <td>{% if u.is_banned %}<span class="badge rejected">موقوف</span>{% else %}<span class="badge accepted">نشط</span>{% endif %}</td>
+              <td>
+                <form method="post" action="{{ url_for('admin.toggle_ban', user_id=u.id) }}" style="display:inline">
+                  <button class="btn btn-sm {{ 'btn-outline' if u.is_banned else 'btn-danger' }}" type="submit">
+                    {{ 'إلغاء الإيقاف' if u.is_banned else 'إيقاف' }}
+                  </button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}<p class="muted">لا يوجد خريجون.</p>{% endif %}
+  </div>
+
+  <div class="card">
+    <h3>الشركات ({{ companies|length }})</h3>
+    {% if companies %}
+      <table class="table">
+        <thead><tr><th>الشركة</th><th>البريد</th><th>القطاع</th><th>التوثيق</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+        <tbody>
+          {% for u in companies %}
+            <tr>
+              <td>{{ u.company.name if u.company else '—' }}</td>
+              <td>{{ u.email }}</td>
+              <td>{{ u.company.industry if u.company else '—' }}</td>
+              <td>{% if u.company and u.company.verified %}<span class="badge accepted">موثّقة</span>{% else %}<span class="badge gray">غير موثّقة</span>{% endif %}</td>
+              <td>{% if u.is_banned %}<span class="badge rejected">موقوف</span>{% else %}<span class="badge accepted">نشط</span>{% endif %}</td>
+              <td>
+                {% if u.company %}
+                  <form method="post" action="{{ url_for('admin.toggle_verify', company_id=u.company.id) }}" style="display:inline">
+                    <button class="btn btn-sm btn-outline" type="submit">{{ 'إلغاء التوثيق' if u.company.verified else 'توثيق' }}</button>
+                  </form>
+                {% endif %}
+                <form method="post" action="{{ url_for('admin.toggle_ban', user_id=u.id) }}" style="display:inline">
+                  <button class="btn btn-sm {{ 'btn-outline' if u.is_banned else 'btn-danger' }}" type="submit">
+                    {{ 'إلغاء الإيقاف' if u.is_banned else 'إيقاف' }}
+                  </button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}<p class="muted">لا توجد شركات.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

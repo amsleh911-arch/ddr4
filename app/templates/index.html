@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_macros.html" import job_card %}
+{% block title %}الرئيسية — منصة نجران للتوظيف{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <h1>الوسيط الرقمي الذكي بين خريجي جامعة نجران وسوق العمل</h1>
+    <p>
+      منصة متكاملة تربط خريجي الكلية التطبيقية بالشركات المحلية والإقليمية،
+      وتتيح التقديم على الوظائف المناسبة لتخصصك بنقرة واحدة.
+    </p>
+    {% if not current_user.is_authenticated %}
+      <a class="btn btn-accent" href="{{ url_for('auth.register_graduate') }}">سجّل كخريج</a>
+      <a class="btn btn-outline" style="color:#fff;border-color:#fff" href="{{ url_for('auth.register_company') }}">سجّل كشركة</a>
+    {% else %}
+      <a class="btn btn-accent" href="{{ url_for('main.jobs') }}">تصفّح الوظائف</a>
+    {% endif %}
+  </div>
+</section>
+
+<div class="container">
+  <div class="stats-grid">
+    <div class="stat-card"><div class="value">{{ stats.graduates }}</div><div class="label">خريج مسجّل</div></div>
+    <div class="stat-card"><div class="value">{{ stats.companies }}</div><div class="label">شركة</div></div>
+    <div class="stat-card"><div class="value">{{ stats.jobs }}</div><div class="label">وظيفة متاحة</div></div>
+    <div class="stat-card"><div class="value">{{ stats.hires }}</div><div class="label">توظيف ناجح</div></div>
+  </div>
+
+  <div class="page-header">
+    <h1>أحدث الوظائف</h1>
+    <a class="btn btn-outline" href="{{ url_for('main.jobs') }}">عرض الكل</a>
+  </div>
+
+  {% if latest_jobs %}
+    <div class="job-grid">
+      {% for job in latest_jobs %}{{ job_card(job, current_user) }}{% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">لا توجد وظائف منشورة بعد.</div>
+  {% endif %}
+
+  <div class="grid-2 mt-2" style="margin-top:2.5rem">
+    <div class="card">
+      <h3>🎓 للخريجين</h3>
+      <p class="muted">سجّل ببريدك الجامعي، أنشئ ملفك الذكي، وتقدّم للوظائف المطابقة لتخصصك ومهاراتك، وتابع حالة طلباتك لحظياً.</p>
+    </div>
+    <div class="card">
+      <h3>🏢 للشركات</h3>
+      <p class="muted">انشر وظائفك، حدّد المهارات المطلوبة، وافرز المتقدمين تلقائياً حسب التخصص والمهارات للوصول للمرشح الأنسب بسرعة.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

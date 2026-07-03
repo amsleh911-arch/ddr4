@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} — منصة نجران للتوظيف{% endblock %}
+
+{% block content %}
+<div class="container page">
+  <div class="card">
+    <div class="page-header">
+      <div>
+        <h1>{{ job.title }}</h1>
+        <p class="muted">{{ job.company.name }}{% if job.company.verified %} ✔️ موثّقة{% endif %}</p>
+      </div>
+      <div>
+        {% if job.is_active %}
+          <span class="badge accepted">مفعّلة</span>
+        {% else %}
+          <span class="badge gray">مغلقة</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="meta">
+      {% if job.major %}<span class="tag">🎓 {{ job.major }}</span>{% endif %}
+      {% if job.location %}<span class="tag">📍 {{ job.location }}</span>{% endif %}
+      <span class="tag">🕒 {{ job.job_type }}</span>
+      {% if job.salary %}<span class="tag">💰 {{ job.salary }}</span>{% endif %}
+    </div>
+
+    <h3>الوصف الوظيفي</h3>
+    <p style="white-space:pre-line">{{ job.description }}</p>
+
+    {% if job.requirements %}
+      <h3>المتطلبات</h3>
+      <p style="white-space:pre-line">{{ job.requirements }}</p>
+    {% endif %}
+
+    {% if job.skills_list %}
+      <h3>المهارات المطلوبة</h3>
+      <div class="meta">
+        {% for s in job.skills_list %}<span class="tag">{{ s }}</span>{% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="mt-2">
+      {% if current_user.is_authenticated and current_user.is_graduate %}
+        {% if already_applied %}
+          <span class="btn btn-outline" style="pointer-events:none">تم التقديم لهذه الوظيفة ✓</span>
+        {% elif job.is_active %}
+          <a class="btn" href="{{ url_for('graduates.apply', job_id=job.id) }}">التقديم مع رسالة تعريفية</a>
+          <button class="btn btn-accent" data-quick-apply="{{ job.id }}"
+                  data-csrf="{{ csrf_token() if csrf_token else '' }}">تقديم سريع بنقرة</button>
+        {% endif %}
+      {% elif not current_user.is_authenticated %}
+        <a class="btn" href="{{ url_for('auth.login', next=request.path) }}">سجّل الدخول للتقديم</a>
+      {% endif %}
+      <a class="btn btn-outline" href="{{ url_for('main.jobs') }}">رجوع للوظائف</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

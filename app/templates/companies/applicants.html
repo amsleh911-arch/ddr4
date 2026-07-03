@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge %}
+{% block title %}المتقدمون — {{ job.title }}{% endblock %}
+
+{% block content %}
+<div class="container page">
+  <div class="page-header">
+    <div>
+      <h1>المتقدمون</h1>
+      <p class="muted">{{ job.title }} — {{ applications|length }} متقدم</p>
+    </div>
+    <a class="btn btn-outline" href="{{ url_for('companies.dashboard') }}">رجوع</a>
+  </div>
+
+  <form class="card" method="get">
+    <div class="filter-bar">
+      <div class="form-group">
+        <label>فرز حسب مهارة</label>
+        <input type="text" name="skill" value="{{ skill }}" placeholder="مثال: python" />
+      </div>
+      <div class="form-group">
+        <label>فرز حسب الحالة</label>
+        <select name="status">
+          <option value="">الكل</option>
+          {% for s in ApplicationStatus.ALL %}
+            <option value="{{ s }}" {{ 'selected' if status == s else '' }}>{{ ApplicationStatus.LABELS[s] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button class="btn" type="submit">فرز</button>
+      <a class="btn btn-outline" href="{{ url_for('companies.applicants', job_id=job.id) }}">إعادة تعيين</a>
+    </div>
+  </form>
+
+  {% if applications %}
+    <table class="table">
+      <thead>
+        <tr><th>الخريج</th><th>التخصص</th><th>المعدل</th><th>المهارات</th><th>التطابق</th><th>السيرة</th><th>الحالة</th><th>تغيير الحالة</th></tr>
+      </thead>
+      <tbody>
+        {% for app in applications %}
+          {% set p = app.graduate.graduate_profile %}
+          <tr>
+            <td>{{ p.full_name if p else app.graduate.email }}</td>
+            <td>{{ p.major if p else '—' }}</td>
+            <td>{{ p.gpa if p and p.gpa is not none else '—' }}</td>
+            <td>
+              {% if p and p.skills_list %}
+                {% for s in p.skills_list %}<span class="tag">{{ s }}</span>{% endfor %}
+              {% else %}—{% endif %}
+            </td>
+            <td><span class="match-badge">{{ match_score(job, p) }}%</span></td>
+            <td>
+              {% if p and p.resume_filename %}
+                <a href="{{ url_for('static', filename='uploads/' ~ p.resume_filename) }}" target="_blank">تحميل</a>
+              {% else %}—{% endif %}
+            </td>
+            <td>{{ status_badge(app.status) }}</td>
+            <td>
+              <form method="post" action="{{ url_for('companies.update_status', app_id=app.id) }}" style="display:flex;gap:0.3rem">
+                <select name="status" class="form-control" style="padding:0.3rem">
+                  {% for s in ApplicationStatus.ALL %}
+                    <option value="{{ s }}" {{ 'selected' if app.status == s else '' }}>{{ ApplicationStatus.LABELS[s] }}</option>
+                  {% endfor %}
+                </select>
+                <button class="btn btn-sm" type="submit">حفظ</button>
+              </form>
+            </td>
+          </tr>
+          {% if app.cover_letter %}
+            <tr><td colspan="8" class="muted" style="font-size:0.85rem">📝 {{ app.cover_letter }}</td></tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="empty-state">لا يوجد متقدمون مطابقون.</div>
+  {% endif %}
+</div>
+{% endblock %}

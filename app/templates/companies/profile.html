@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import render_field %}
+{% block title %}بيانات الشركة — منصة نجران للتوظيف{% endblock %}
+
+{% block content %}
+<div class="container page">
+  <div class="page-header"><h1>بيانات الشركة</h1></div>
+  <div class="card">
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="grid-2">
+        {{ render_field(form.name) }}
+        {{ render_field(form.industry) }}
+        {{ render_field(form.website) }}
+        {{ render_field(form.location) }}
+      </div>
+      {{ render_field(form.description) }}
+      {{ form.submit(class="btn") }}
+    </form>
+  </div>
+</div>
+{% endblock %}

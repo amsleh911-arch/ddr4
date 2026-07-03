@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_macros.html" import render_field %}
+{% block title %}ملفي الشخصي — منصة نجران للتوظيف{% endblock %}
+
+{% block content %}
+<div class="container page">
+  <div class="page-header"><h1>الملف الشخصي</h1></div>
+  <div class="card">
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="grid-2">
+        {{ render_field(form.full_name) }}
+        {{ render_field(form.phone) }}
+        {{ render_field(form.major) }}
+        {{ render_field(form.gpa, hint="من 0 إلى 5") }}
+      </div>
+      {{ render_field(form.skills, hint="افصل بين المهارات بفواصل، مثال: Python, SQL, تحليل بيانات") }}
+      {{ render_field(form.qualifications) }}
+      {{ render_field(form.bio) }}
+      {{ render_field(form.resume) }}
+      {% if profile.resume_filename %}
+        <p class="muted">الملف الحالي:
+          <a href="{{ url_for('static', filename='uploads/' ~ profile.resume_filename) }}" target="_blank">تحميل السيرة الذاتية</a>
+        </p>
+      {% endif %}
+      {{ form.submit(class="btn") }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}لوحة المشرف — منصة نجران للتوظيف{% endblock %}
+
+{% block content %}
+<div class="container page">
+  <div class="page-header">
+    <h1>لوحة تحكم المشرف</h1>
+    <div>
+      <a class="btn btn-outline" href="{{ url_for('admin.users') }}">المستخدمون</a>
+      <a class="btn btn-outline" href="{{ url_for('admin.jobs') }}">الوظائف</a>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="value">{{ stats.graduates }}</div><div class="label">الخريجون</div></div>
+    <div class="stat-card"><div class="value">{{ stats.companies }}</div><div class="label">الشركات</div></div>
+    <div class="stat-card"><div class="value">{{ stats.jobs }}</div><div class="label">إجمالي الوظائف</div></div>
+    <div class="stat-card"><div class="value">{{ stats.active_jobs }}</div><div class="label">وظائف مفعّلة</div></div>
+    <div class="stat-card"><div class="value">{{ stats.applications }}</div><div class="label">إجمالي الطلبات</div></div>
+    <div class="stat-card"><div class="value">{{ stats.hires }}</div><div class="label">توظيف ناجح</div></div>
+    <div class="stat-card"><div class="value">{{ stats.banned }}</div><div class="label">حسابات موقوفة</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>الطلبات حسب الحالة</h3>
+      {% set max_count = (status_counts.values() | max) or 1 %}
+      {% for label, count in status_counts.items() %}
+        <div class="bar-row">
+          <span class="bar-label">{{ label }}</span>
+          <div class="bar-track"><div class="bar-fill" style="width: {{ (count / max_count * 100) | round(0, 'floor') }}%"></div></div>
+          <span class="bar-value">{{ count }}</span>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="card">
+      <h3>أكثر الشركات نشراً للوظائف</h3>
+      {% if top_companies %}
+        <table class="table">
+          <thead><tr><th>الشركة</th><th>عدد الوظائف</th></tr></thead>
+          <tbody>
+            {% for company, job_count in top_companies %}
+              <tr><td>{{ company.name }}</td><td>{{ job_count }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="muted">لا توجد بيانات.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
