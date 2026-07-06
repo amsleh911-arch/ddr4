@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Register</title>
+</head>
+
+<body>
+
+<h2>إنشاء حساب</h2>
+
+<form method="POST" action="/register">
+
+<label>الاسم الكامل</label><br>
+<input type="text" name="full_name" required><br><br>
+
+<label>البريد الإلكتروني</label><br>
+<input type="email" name="email" required><br><br>
+
+<label>رقم الجوال</label><br>
+<input type="text" name="phone"><br><br>
+
+<label>كلمة المرور</label><br>
+<input type="password" name="password" required><br><br>
+
+<label>نوع الحساب</label><br>
+<select name="role">
+    <option value="graduate">خريج</option>
+    <option value="company">شركة</option>
+</select>
+
+<br><br>
+
+<button type="submit">
+    إنشاء الحساب
+</button>
+</form>
+
+</body>
+</html>
